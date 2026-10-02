@@ -1,0 +1,24 @@
+package com.tausif.dto;
+
+import jakarta.persistence.Column;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class UserResDto {
+
+    private String email;
+    private String username;
+    private String name;
+    private String phone;
+    private String organization;
+    private String status;
+    @Column(nullable = true, columnDefinition = "longblob")
+    private byte[] profile;
+
+}
