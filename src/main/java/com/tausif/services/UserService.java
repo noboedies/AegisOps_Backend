@@ -8,6 +8,7 @@ import com.tausif.entities.User;
 import com.tausif.repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
@@ -20,6 +21,8 @@ public class UserService {
     @Autowired
     private ResponseDto responseDto;
 
+    private BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
+
     public UserResDto register(UserRegDto userRegDto) {
 
         User u = userRepo.findByEmail(userRegDto.getEmail());
@@ -27,6 +30,7 @@ public class UserService {
             return null;
         }
         u = reqDto.mapToUserEntity(userRegDto);
+        u.setPassword(bcrypt.encode(u.getPassword()));
         userRepo.save(u);
         return responseDto.mapToUserResDto(u);
     }
@@ -36,7 +40,7 @@ public class UserService {
         if(u == null){
             u = userRepo.findByUsername(email);
         }
-        if(u != null && u.getPassword().equals(password)){
+        if(u != null && bcrypt.matches(password, u.getPassword())){
             return  responseDto.mapToUserResDto(u);
         }
         return null;
