@@ -1,5 +1,7 @@
 package com.tausif.services;
 
+import com.tausif.configurations.RegisterReqDto;
+import com.tausif.configurations.ResponseDto;
 import com.tausif.dto.UserRegDto;
 import com.tausif.dto.UserResDto;
 import com.tausif.entities.User;
@@ -13,13 +15,19 @@ public class UserService {
 
     @Autowired
     private UserRepo userRepo;
+    @Autowired
+    private RegisterReqDto reqDto;
+    @Autowired
+    private ResponseDto responseDto;
 
-    public UserResDto register(UserRegDto userRegDto, MultipartFile profile) {
-        return UserResDto;
+    public UserResDto register(UserRegDto userRegDto) {
 
+        User u = userRepo.findByEmail(userRegDto.getEmail());
+        if (u != null) {
+            return null;
+        }
+        u = reqDto.mapToUserEntity(userRegDto);
+        userRepo.save(u);
+        return responseDto.mapToUserResDto(u);
     }
-
-
-
-
 }

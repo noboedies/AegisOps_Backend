@@ -24,7 +24,7 @@ public class RegisterReqDto {
         user.setOrganization(userRegDto.getOrganization());
         user.setStatus("Active");
         user.setUsername(userRegDto.getUsername());
-        user.setProfile(userRegDto.getProfile());
+//        user.setProfile(userRegDto.getProfile());
         return user;
     }
 

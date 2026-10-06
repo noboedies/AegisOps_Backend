@@ -22,6 +22,6 @@ public class UserRegDto {
     private String organization;
     private String status;
     private String password;
-    private byte[] profile;
+//    private byte[] profile;
 
 }

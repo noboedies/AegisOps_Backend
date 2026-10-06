@@ -19,13 +19,8 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserResDto> register(@RequestPart UserRegDto userRegDto, @RequestPart(required = false) MultipartFile profile) throws IOException {
-        if(profile != null && !profile.isEmpty()){
-            userRegDto.setProfile(profile.getBytes());
-        }else{
-            userRegDto.setProfile(null);
-        }
-        UserResDto user = userService.register(userRegDto, profile);
-        return ResponseEntity.status(HttpStatus.CREATED).body(user);
+    public ResponseEntity<UserResDto> register(@RequestBody UserRegDto userRegDto) throws IOException {
+        UserResDto userResDto = userService.register(userRegDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userResDto);
     }
 }

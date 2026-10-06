@@ -20,6 +20,6 @@ public class UserResDto {
     private String phone;
     private String organization;
     private String status;
-    private byte[] profile;
+//    private byte[] profile;
 
 }

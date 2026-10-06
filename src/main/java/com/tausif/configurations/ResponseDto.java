@@ -10,13 +10,13 @@ public class ResponseDto {
 
     public UserResDto mapToUserResDto(User user){
         UserResDto userResDto = new UserResDto();
-        userResDto.setEmail(userResDto.getEmail());
+        userResDto.setEmail(user.getEmail());
         userResDto.setName(user.getName());
         userResDto.setStatus(user.getStatus());
         userResDto.setPhone(user.getPhone());
         userResDto.setUsername(user.getUsername());
         userResDto.setOrganization(user.getOrganization());
-        userResDto.setProfile(user.getProfile());
+//        userResDto.setProfile(user.getProfile());
         return userResDto;
     }
 }

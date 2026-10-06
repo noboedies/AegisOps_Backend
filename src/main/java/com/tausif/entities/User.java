@@ -21,7 +21,7 @@ public class User {
     private String organization;
     private String status;
     private String password;
-    @Column(nullable = true, columnDefinition = "longblob")
-    private byte[] profile;
+//    @Column(nullable = true, columnDefinition = "longblob")
+//    private byte[] profile;
 
 }
