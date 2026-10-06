@@ -23,4 +23,10 @@ public class UserController {
         UserResDto userResDto = userService.register(userRegDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(userResDto);
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResDto> login(@RequestParam String email, @RequestParam String password){
+        UserResDto user = userService.checkLogin(email, password);
+        return ResponseEntity.ok().body(user);
+    }
 }

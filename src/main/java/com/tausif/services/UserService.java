@@ -30,4 +30,15 @@ public class UserService {
         userRepo.save(u);
         return responseDto.mapToUserResDto(u);
     }
+
+    public UserResDto checkLogin(String email, String password) {
+        User u = userRepo.findByEmail(email);
+        if(u == null){
+            u = userRepo.findByUsername(email);
+        }
+        if(u != null && u.getPassword().equals(password)){
+            return  responseDto.mapToUserResDto(u);
+        }
+        return null;
+    }
 }
