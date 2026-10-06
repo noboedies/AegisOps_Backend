@@ -26,8 +26,6 @@ public class Developers {
     @Column(columnDefinition = "longblob", nullable = true)
     private byte[] idCard;
 
-    @ManyToOne
-    private TeamLead teamLead;
 
 }
 

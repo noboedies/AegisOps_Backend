@@ -26,6 +26,4 @@ public class TeamLead {
     @Column(columnDefinition = "longblob", nullable = true)
     private byte[] idCard;
 
-    @ManyToOne
-    private ProjectManager projectManager;
 }

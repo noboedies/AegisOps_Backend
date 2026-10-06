@@ -2,6 +2,7 @@ package com.tausif.services;
 
 import com.tausif.dto.UserRegDto;
 import com.tausif.dto.UserResDto;
+import com.tausif.entities.User;
 import com.tausif.repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,4 +18,8 @@ public class UserService {
         return UserResDto;
 
     }
+
+
+
+
 }

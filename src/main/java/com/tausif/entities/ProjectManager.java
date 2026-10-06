@@ -26,7 +26,4 @@ public class ProjectManager {
     @Column(nullable = true, columnDefinition = "longblob")
     private byte[] idCard;
 
-    @ManyToOne
-    private User user;
-
 }
