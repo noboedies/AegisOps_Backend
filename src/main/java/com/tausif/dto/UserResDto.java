@@ -20,7 +20,6 @@ public class UserResDto {
     private String phone;
     private String organization;
     private String status;
-    @Column(nullable = true, columnDefinition = "longblob")
     private byte[] profile;
 
 }

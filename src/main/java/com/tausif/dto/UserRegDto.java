@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Component
 public class UserRegDto {
 
     @Email
@@ -23,7 +22,6 @@ public class UserRegDto {
     private String organization;
     private String status;
     private String password;
-    @Column(nullable = true, columnDefinition = "longblob")
     private byte[] profile;
 
 }
