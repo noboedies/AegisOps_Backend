@@ -1,5 +1,6 @@
 package com.tausif.controller;
 
+import com.tausif.dto.UserLoginDto;
 import com.tausif.dto.UserRegDto;
 import com.tausif.dto.UserResDto;
 import com.tausif.services.UserService;
@@ -25,8 +26,8 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResDto> login(@RequestParam String email, @RequestParam String password){
-        UserResDto user = userService.checkLogin(email, password);
+    public ResponseEntity<UserResDto> login(@RequestBody UserLoginDto userLoginDto){
+        UserResDto user = userService.checkLogin(userLoginDto);
         return ResponseEntity.ok().body(user);
     }
 }

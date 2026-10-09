@@ -2,6 +2,7 @@ package com.tausif.services;
 
 import com.tausif.configurations.RegisterReqDto;
 import com.tausif.configurations.ResponseDto;
+import com.tausif.dto.UserLoginDto;
 import com.tausif.dto.UserRegDto;
 import com.tausif.dto.UserResDto;
 import com.tausif.entities.User;
@@ -35,12 +36,23 @@ public class UserService {
         return responseDto.mapToUserResDto(u);
     }
 
-    public UserResDto checkLogin(String email, String password) {
-        User u = userRepo.findByEmail(email);
+//    public UserResDto checkLogin(String email, String password) {
+//        User u = userRepo.findByEmail(email);
+//        if(u == null){
+//            u = userRepo.findByUsername(email);
+//        }
+//        if(u != null && bcrypt.matches(password, u.getPassword())){
+//            return  responseDto.mapToUserResDto(u);
+//        }
+//        return null;
+//    }
+
+    public UserResDto checkLogin(UserLoginDto userLoginDto) {
+        User u = userRepo.findByEmail(userLoginDto.getUsername());
         if(u == null){
-            u = userRepo.findByUsername(email);
+            u = userRepo.findByUsername(userLoginDto.getUsername());
         }
-        if(u != null && bcrypt.matches(password, u.getPassword())){
+        if(u != null && bcrypt.matches(userLoginDto.getPassword(), u.getPassword())){
             return  responseDto.mapToUserResDto(u);
         }
         return null;
