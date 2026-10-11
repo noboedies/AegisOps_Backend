@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/user")
@@ -26,8 +27,8 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResDto> login(@RequestBody UserLoginDto userLoginDto){
-        UserResDto user = userService.checkLogin(userLoginDto);
+    public ResponseEntity<UserResDto> login(@RequestParam String username, @RequestParam String password){
+        UserResDto user = userService.checkLogin(username, password);
         return ResponseEntity.ok().body(user);
     }
 }

@@ -36,25 +36,15 @@ public class UserService {
         return responseDto.mapToUserResDto(u);
     }
 
-//    public UserResDto checkLogin(String email, String password) {
-//        User u = userRepo.findByEmail(email);
-//        if(u == null){
-//            u = userRepo.findByUsername(email);
-//        }
-//        if(u != null && bcrypt.matches(password, u.getPassword())){
-//            return  responseDto.mapToUserResDto(u);
-//        }
-//        return null;
-//    }
-
-    public UserResDto checkLogin(UserLoginDto userLoginDto) {
-        User u = userRepo.findByEmail(userLoginDto.getUsername());
+    public UserResDto checkLogin(String email, String password) {
+        User u = userRepo.findByEmail(email);
         if(u == null){
-            u = userRepo.findByUsername(userLoginDto.getUsername());
+            u = userRepo.findByUsername(email);
         }
-        if(u != null && bcrypt.matches(userLoginDto.getPassword(), u.getPassword())){
+        if(u != null && bcrypt.matches(password, u.getPassword())){
             return  responseDto.mapToUserResDto(u);
         }
         return null;
     }
+
 }
