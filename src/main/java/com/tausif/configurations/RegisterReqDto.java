@@ -49,10 +49,11 @@ public class RegisterReqDto {
         pm.setPassword(pmReqDto.getPassword());
         pm.setPhone(pmReqDto.getPhone());
         pm.setEmpId(pmReqDto.getEmpId());
+        pm.setUsername(pmReqDto.getUsername());
         pm.setStatus("Active");
-        pm.setProfile(pmReqDto.getProfile());
-        pm.setIdCard(pmReqDto.getIdCard());
-        pm.setIdCard(pmReqDto.getIdCard());
+//        pm.setProfile(pmReqDto.getProfile());
+//        pm.setIdCard(pmReqDto.getIdCard());
+//        pm.setIdCard(pmReqDto.getIdCard());
         return pm;
     }
 

@@ -2,10 +2,10 @@ package com.tausif.services;
 
 import com.tausif.configurations.RegisterReqDto;
 import com.tausif.configurations.ResponseDto;
-import com.tausif.dto.UserLoginDto;
-import com.tausif.dto.UserRegDto;
-import com.tausif.dto.UserResDto;
+import com.tausif.dto.*;
+import com.tausif.entities.ProjectManager;
 import com.tausif.entities.User;
+import com.tausif.repository.ProjectManagerRepo;
 import com.tausif.repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,6 +21,8 @@ public class UserService {
     private RegisterReqDto reqDto;
     @Autowired
     private ResponseDto responseDto;
+    @Autowired
+    private ProjectManagerRepo pmrepo;
 
     private BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
@@ -47,4 +49,15 @@ public class UserService {
         return null;
     }
 
+    public ProjectManagerResDto registerPm(ProjectManagerReqDto projectManagerReqDto) {
+        ProjectManager pm = pmrepo.findByEmail(projectManagerReqDto.getEmail());
+        if(pm != null){
+            return null;
+        }else{
+            pm = reqDto.mapToPmEntity(projectManagerReqDto);
+            pm.setPassword(bcrypt.encode(projectManagerReqDto.getPassword()));
+            pmrepo.save(pm);
+            return responseDto.mapToProjectManagerResDto(pm);
+        }
+    }
 }

@@ -1,7 +1,9 @@
 package com.tausif.configurations;
 
 
+import com.tausif.dto.ProjectManagerResDto;
 import com.tausif.dto.UserResDto;
+import com.tausif.entities.ProjectManager;
 import com.tausif.entities.User;
 import org.springframework.stereotype.Component;
 
@@ -18,5 +20,17 @@ public class ResponseDto {
         userResDto.setOrganization(user.getOrganization());
 //        userResDto.setProfile(user.getProfile());
         return userResDto;
+    }
+
+    public ProjectManagerResDto mapToProjectManagerResDto(ProjectManager projectManager){
+        ProjectManagerResDto projectManagerResDto = new ProjectManagerResDto();
+        projectManagerResDto.setEmail(projectManager.getEmail());
+        projectManagerResDto.setName(projectManager.getName());
+        projectManagerResDto.setStatus(projectManager.getStatus());
+        projectManagerResDto.setPhone(projectManager.getPhone());
+        projectManagerResDto.setUsername(projectManager.getUsername());
+        projectManagerResDto.setEmpId(projectManager.getEmpId());
+//        userResDto.setProfile(user.getProfile());
+        return projectManagerResDto;
     }
 }

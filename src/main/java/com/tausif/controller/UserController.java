@@ -1,8 +1,6 @@
 package com.tausif.controller;
 
-import com.tausif.dto.UserLoginDto;
-import com.tausif.dto.UserRegDto;
-import com.tausif.dto.UserResDto;
+import com.tausif.dto.*;
 import com.tausif.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -30,5 +28,11 @@ public class UserController {
     public ResponseEntity<UserResDto> login(@RequestParam String username, @RequestParam String password){
         UserResDto user = userService.checkLogin(username, password);
         return ResponseEntity.ok().body(user);
+    }
+
+    @PostMapping("/addPm")
+    public ResponseEntity<ProjectManagerResDto> addPm(@RequestBody ProjectManagerReqDto projectManagerReqDto){
+        ProjectManagerResDto pmResDto = userService.registerPm(projectManagerReqDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(pmResDto);
     }
 }
