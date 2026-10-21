@@ -20,6 +20,7 @@ public class ProjectManager {
     private String phone;
     private String password;
     private String empId;
+    private String userEmail;
     private String status;
     @Column(nullable = true, columnDefinition = "longblob")
     private byte[] profile;

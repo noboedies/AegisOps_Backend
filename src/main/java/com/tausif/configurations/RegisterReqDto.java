@@ -45,6 +45,7 @@ public class RegisterReqDto {
     public ProjectManager mapToPmEntity(ProjectManagerReqDto pmReqDto){
         ProjectManager pm = new ProjectManager();
         pm.setEmail(pmReqDto.getEmail());
+        pm.setUserEmail(pmReqDto.getUserEmail());
         pm.setName(pmReqDto.getName());
         pm.setPassword(pmReqDto.getPassword());
         pm.setPhone(pmReqDto.getPhone());

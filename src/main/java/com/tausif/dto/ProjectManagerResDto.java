@@ -12,6 +12,7 @@ public class ProjectManagerResDto {
     private String name;
     private String username;
     private String email;
+    private String userEmail;
     private String phone;
     private String empId;
     private String status;

@@ -25,6 +25,7 @@ public class ResponseDto {
     public ProjectManagerResDto mapToProjectManagerResDto(ProjectManager projectManager){
         ProjectManagerResDto projectManagerResDto = new ProjectManagerResDto();
         projectManagerResDto.setEmail(projectManager.getEmail());
+        projectManagerResDto.setUserEmail(projectManager.getUserEmail());
         projectManagerResDto.setName(projectManager.getName());
         projectManagerResDto.setStatus(projectManager.getStatus());
         projectManagerResDto.setPhone(projectManager.getPhone());
