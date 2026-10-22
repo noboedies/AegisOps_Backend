@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 @Service
 public class UserService {
 
@@ -59,5 +61,15 @@ public class UserService {
             pmrepo.save(pm);
             return responseDto.mapToProjectManagerResDto(pm);
         }
+    }
+
+    public List<ProjectManagerResDto> getAllManagers(String email) {
+
+        List<ProjectManager> managers =
+                pmrepo.findByUserEmail(email);
+
+        return managers.stream()
+                .map(responseDto::mapToProjectManagerResDto)
+                .toList();
     }
 }
