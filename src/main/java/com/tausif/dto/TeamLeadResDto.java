@@ -17,7 +17,7 @@ public class TeamLeadResDto {
     private String phone;
     private String status;
     private String empId;
-    private byte[] profile;
-    private byte[] idCard;
+//    private byte[] profile;
+//    private byte[] idCard;
 
 }

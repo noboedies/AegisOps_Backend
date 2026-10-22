@@ -40,5 +40,13 @@ public class ResponseDto {
     public TeamLeadResDto mapTopTeamLead(TeamLead teamLead){
         TeamLeadResDto teamLeadResDto = new TeamLeadResDto();
         teamLeadResDto.setEmail(teamLead.getEmail());
+        teamLeadResDto.setName(teamLead.getName());
+        teamLeadResDto.setPhone(teamLead.getPhone());
+        teamLeadResDto.setEmpId(teamLead.getEmpId());
+        teamLeadResDto.setUserEmail(teamLeadResDto.getUserEmail());
+        teamLeadResDto.setPmEmail(teamLeadResDto.getPmEmail());
+        teamLeadResDto.setUsername(teamLeadResDto.getUsername());
+        teamLeadResDto.setStatus(teamLead.getStatus());
+        return teamLeadResDto;
     }
 }

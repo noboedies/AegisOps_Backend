@@ -19,7 +19,7 @@ public class TeamLeadReqDto {
     private String status;
     private String empId;
     private String password;
-    private byte[] profile;
-    private byte[] idCard;
+//    private byte[] profile;
+//    private byte[] idCard;
 
 }
