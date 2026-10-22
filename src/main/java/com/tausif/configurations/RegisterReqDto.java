@@ -61,6 +61,8 @@ public class RegisterReqDto {
     public TeamLead mapToTlEntity(TeamLeadReqDto tlReqDto){
         TeamLead tl = new TeamLead();
         tl.setEmail(tlReqDto.getEmail());
+        tl.setPmEmail(tlReqDto.getPmEmail());
+        tl.setUserEmail(tlReqDto.getUserEmail());
         tl.setName(tlReqDto.getName());
         tl.setPassword(tlReqDto.getPassword());
         tl.setPhone(tlReqDto.getPhone());

@@ -12,6 +12,8 @@ public class TeamLeadReqDto {
 
     private String name;
     private String email;
+    private String pmEmail;
+    private String userEmail;
     private String username;
     private String phone;
     private String status;

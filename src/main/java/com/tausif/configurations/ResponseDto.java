@@ -2,8 +2,10 @@ package com.tausif.configurations;
 
 
 import com.tausif.dto.ProjectManagerResDto;
+import com.tausif.dto.TeamLeadResDto;
 import com.tausif.dto.UserResDto;
 import com.tausif.entities.ProjectManager;
+import com.tausif.entities.TeamLead;
 import com.tausif.entities.User;
 import org.springframework.stereotype.Component;
 
@@ -33,5 +35,10 @@ public class ResponseDto {
         projectManagerResDto.setEmpId(projectManager.getEmpId());
 //        userResDto.setProfile(user.getProfile());
         return projectManagerResDto;
+    }
+
+    public TeamLeadResDto mapTopTeamLead(TeamLead teamLead){
+        TeamLeadResDto teamLeadResDto = new TeamLeadResDto();
+        teamLeadResDto.setEmail(teamLead.getEmail());
     }
 }
