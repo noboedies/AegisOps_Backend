@@ -52,7 +52,7 @@ public class RegisterReqDto {
         pm.setEmpId(pmReqDto.getEmpId());
         pm.setUsername(pmReqDto.getUsername());
         pm.setStatus("Active");
-//        pm.setProfile(pmReqDto.getProfile());
+        pm.setProfile(pmReqDto.getProfile());
 //        pm.setIdCard(pmReqDto.getIdCard());
 //        pm.setIdCard(pmReqDto.getIdCard());
         return pm;
@@ -66,11 +66,11 @@ public class RegisterReqDto {
         tl.setName(tlReqDto.getName());
         tl.setPassword(tlReqDto.getPassword());
         tl.setPhone(tlReqDto.getPhone());
-        tl.setProfile(tlReqDto.getProfile());
+//        tl.setProfile(tlReqDto.getProfile());
         tl.setEmpId(tlReqDto.getEmpId());
         tl.setUsername(tlReqDto.getUsername());
         tl.setStatus("Active");
-        tl.setIdCard(tlReqDto.getIdCard());
+//        tl.setIdCard(tlReqDto.getIdCard());
         return tl;
     }
 

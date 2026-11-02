@@ -36,7 +36,7 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(pmResDto);
     }
     @GetMapping("/getAllManagers/{email}")
-    ResponseEntity<?> getAllManagers(@PathVariable String email){
+    public ResponseEntity<?> getAllManagers(@PathVariable String email){
         List<ProjectManagerResDto> managers = userService.getAllManagers(email);
         return ResponseEntity.ok().body(managers);
     }
