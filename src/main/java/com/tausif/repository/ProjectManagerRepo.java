@@ -11,4 +11,6 @@ public interface ProjectManagerRepo extends JpaRepository<ProjectManager, Long> 
     ProjectManager findByEmail(String email);
 
     List<ProjectManager> findByUserEmail(String email);
+
+    ProjectManager findByUsername(String username);
 }
