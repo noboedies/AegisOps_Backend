@@ -24,7 +24,7 @@ public class RegisterReqDto {
         user.setOrganization(userRegDto.getOrganization());
         user.setStatus("Active");
         user.setUsername(userRegDto.getUsername());
-//        user.setProfile(userRegDto.getProfile());
+        user.setProfile(userRegDto.getProfile());
         return user;
     }
 
@@ -53,7 +53,6 @@ public class RegisterReqDto {
         pm.setUsername(pmReqDto.getUsername());
         pm.setStatus("Active");
         pm.setProfile(pmReqDto.getProfile());
-//        pm.setIdCard(pmReqDto.getIdCard());
 //        pm.setIdCard(pmReqDto.getIdCard());
         return pm;
     }
