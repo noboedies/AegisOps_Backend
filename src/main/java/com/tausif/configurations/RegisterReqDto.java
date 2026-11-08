@@ -65,11 +65,11 @@ public class RegisterReqDto {
         tl.setName(tlReqDto.getName());
         tl.setPassword(tlReqDto.getPassword());
         tl.setPhone(tlReqDto.getPhone());
-//        tl.setProfile(tlReqDto.getProfile());
+        tl.setProfile(tlReqDto.getProfile());
         tl.setEmpId(tlReqDto.getEmpId());
         tl.setUsername(tlReqDto.getUsername());
         tl.setStatus("Active");
-//        tl.setIdCard(tlReqDto.getIdCard());
+        tl.setIdCard(tlReqDto.getIdCard());
         return tl;
     }
 
