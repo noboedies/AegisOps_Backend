@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TeamLeadRepo extends JpaRepository<TeamLead, Long> {
+    TeamLead findByEmail(String email);
 }

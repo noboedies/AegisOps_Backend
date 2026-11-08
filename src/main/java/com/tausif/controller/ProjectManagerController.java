@@ -2,8 +2,11 @@ package com.tausif.controller;
 
 import com.tausif.dto.ProjectManagerReqDto;
 import com.tausif.dto.ProjectManagerResDto;
+import com.tausif.dto.TeamLeadReqDto;
+import com.tausif.dto.TeamLeadResDto;
 import com.tausif.services.ProjectManService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,5 +21,11 @@ public class ProjectManagerController {
     public ResponseEntity<ProjectManagerResDto> login(@RequestParam String username, @RequestParam String password){
         ProjectManagerResDto pmResDto = pmService.login(username, password);
         return ResponseEntity.ok().body(pmResDto);
+    }
+
+    @PostMapping("/registerTl")
+    public ResponseEntity<TeamLeadResDto> registerTl(@RequestBody TeamLeadReqDto teamLeadReqDto){
+        TeamLeadResDto teamLeadResDto = pmService.registerTl(teamLeadReqDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(teamLeadResDto);
     }
 }
