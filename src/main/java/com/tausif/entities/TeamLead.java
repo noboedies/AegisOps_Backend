@@ -23,9 +23,7 @@ public class TeamLead {
     private String status;
     private String empId;
     private String password;
-//    @Column(columnDefinition = "longblob", nullable = true)
-//    private byte[] profile;
-//    @Column(columnDefinition = "longblob", nullable = true)
-//    private byte[] idCard;
+    private byte[] profile;
+    private byte[] idCard;
 
 }
