@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/pm")
 public class ProjectManagerController {
@@ -27,5 +29,11 @@ public class ProjectManagerController {
     public ResponseEntity<TeamLeadResDto> registerTl(@RequestBody TeamLeadReqDto teamLeadReqDto){
         TeamLeadResDto teamLeadResDto = pmService.registerTl(teamLeadReqDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(teamLeadResDto);
+    }
+
+    @GetMapping("/findAllByPmEmail/{email}")
+    public ResponseEntity<?> findAllByPmEmail(@PathVariable String email){
+        List<TeamLeadResDto> teamLeadResDtos = pmService.findAllByPmEmail(email);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(teamLeadResDtos);
     }
 }

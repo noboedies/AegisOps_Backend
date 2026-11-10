@@ -14,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProjectManService {
 
@@ -51,5 +53,12 @@ public class ProjectManService {
         tl.setPassword(bcrypt.encode(teamLeadReqDto.getPassword()));
         teamLeadRepo.save(tl);
         return responseDto.mapTopTeamLead(tl);
+    }
+
+    public List<TeamLeadResDto> findAllByPmEmail(String email) {
+        List<TeamLead> teamLeads = teamLeadRepo.findAllByPmEmail(email);
+        return teamLeads.stream()
+                .map(responseDto::mapTopTeamLead)
+                .toList();
     }
 }
