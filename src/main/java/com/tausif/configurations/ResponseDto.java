@@ -43,9 +43,9 @@ public class ResponseDto {
         teamLeadResDto.setName(teamLead.getName());
         teamLeadResDto.setPhone(teamLead.getPhone());
         teamLeadResDto.setEmpId(teamLead.getEmpId());
-        teamLeadResDto.setUserEmail(teamLeadResDto.getUserEmail());
-        teamLeadResDto.setPmEmail(teamLeadResDto.getPmEmail());
-        teamLeadResDto.setUsername(teamLeadResDto.getUsername());
+        teamLeadResDto.setUserEmail(teamLead.getUserEmail());
+        teamLeadResDto.setPmEmail(teamLead.getPmEmail());
+        teamLeadResDto.setUsername(teamLead.getUsername());
         teamLeadResDto.setIdCard(teamLead.getIdCard());
         teamLeadResDto.setProfile(teamLead.getProfile());
         teamLeadResDto.setStatus(teamLead.getStatus());
