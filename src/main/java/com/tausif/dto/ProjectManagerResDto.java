@@ -16,7 +16,7 @@ public class ProjectManagerResDto {
     private String phone;
     private String empId;
     private String status;
-//    private byte[] profile;
+    private byte[] profile;
 //    private byte[] idCard;
 
 }

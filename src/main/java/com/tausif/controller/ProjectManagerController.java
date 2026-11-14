@@ -4,6 +4,7 @@ import com.tausif.dto.ProjectManagerReqDto;
 import com.tausif.dto.ProjectManagerResDto;
 import com.tausif.dto.TeamLeadReqDto;
 import com.tausif.dto.TeamLeadResDto;
+import com.tausif.entities.ProjectManager;
 import com.tausif.services.ProjectManService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -35,5 +36,11 @@ public class ProjectManagerController {
     public ResponseEntity<?> findAllByPmEmail(@PathVariable String email){
         List<TeamLeadResDto> teamLeadResDtos = pmService.findAllByPmEmail(email);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(teamLeadResDtos);
+    }
+
+    @GetMapping("/findByEmail/{email}")
+    public ResponseEntity<ProjectManagerResDto> findByEmail(@PathVariable String email){
+        ProjectManagerResDto pmRes = pmService.findByEmail(email);
+        return ResponseEntity.ok().body(pmRes);
     }
 }

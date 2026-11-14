@@ -33,7 +33,7 @@ public class ResponseDto {
         projectManagerResDto.setPhone(projectManager.getPhone());
         projectManagerResDto.setUsername(projectManager.getUsername());
         projectManagerResDto.setEmpId(projectManager.getEmpId());
-//        userResDto.setProfile(user.getProfile());
+        projectManagerResDto.setProfile(projectManager.getProfile());
         return projectManagerResDto;
     }
 

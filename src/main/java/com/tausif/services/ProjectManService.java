@@ -61,4 +61,9 @@ public class ProjectManService {
                 .map(responseDto::mapTopTeamLead)
                 .toList();
     }
+
+    public ProjectManagerResDto findByEmail(String email) {
+        ProjectManager pm = pmRepo.findByEmail(email);
+        return responseDto.mapToProjectManagerResDto(pm);
+    }
 }
