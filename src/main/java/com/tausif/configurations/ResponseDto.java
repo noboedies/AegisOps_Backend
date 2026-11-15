@@ -34,6 +34,7 @@ public class ResponseDto {
         projectManagerResDto.setUsername(projectManager.getUsername());
         projectManagerResDto.setEmpId(projectManager.getEmpId());
         projectManagerResDto.setProfile(projectManager.getProfile());
+        projectManagerResDto.setIdCard(projectManager.getIdCard());
         return projectManagerResDto;
     }
 
